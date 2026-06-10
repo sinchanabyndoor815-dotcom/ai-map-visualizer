@@ -1,0 +1,1899 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Java Map Types — Visualizer</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap");
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #07090f;
+        --bg2: #0d1018;
+        --bg3: #111520;
+        --bg4: #171c2e;
+        --bg5: #1e2540;
+        --surface: #131829;
+        --surface2: #1a2035;
+        --border: #1f2940;
+        --border2: #2a3555;
+        --border3: #3a4870;
+        --text: #e8edf8;
+        --text2: #8a96b8;
+        --text3: #4e5d84;
+        --blue: #4f8ef7;
+        --blue2: #6ba3ff;
+        --blue-bg: #071230;
+        --blue-border: #1a3870;
+        --blue-glow: rgba(79, 142, 247, 0.25);
+        --gold: #d4a843;
+        --gold2: #f0c862;
+        --gold-bg: #1e1500;
+        --gold-border: #5a3e00;
+        --gold-glow: rgba(212, 168, 67, 0.2);
+        --red: #e8414d;
+        --red-bg: #200a0c;
+        --red-border: #6b1820;
+        --red-glow: rgba(232, 65, 77, 0.2);
+        --green: #2ecc7a;
+        --green-bg: #041a10;
+        --green-border: #0e5530;
+        --green-glow: rgba(46, 204, 122, 0.2);
+        --purple: #9b6cf7;
+        --purple-bg: #120a28;
+        --purple-border: #3d1f8a;
+        --purple-glow: rgba(155, 108, 247, 0.2);
+        --teal: #2dcbb0;
+        --teal-bg: #041a16;
+        --teal-border: #0d5548;
+        --teal-glow: rgba(45, 203, 176, 0.2);
+        --orange: #f07d3e;
+        --orange-bg: #200d00;
+        --orange-border: #6b3010;
+        --orange-glow: rgba(240, 125, 62, 0.2);
+        --cyan: #22d3ee;
+        --cyan-bg: #031a20;
+        --cyan-border: #0d5568;
+        --cyan-glow: rgba(34, 211, 238, 0.2);
+        --radius: 10px;
+        --radius-lg: 16px;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0;
+        margin: 0;
+      }
+
+      /* ── HEADER ── */
+      .site-header {
+        width: 100%;
+        background: linear-gradient(180deg, #090b18 0%, #07090f 100%);
+        border-bottom: 1px solid var(--border2);
+        padding: 2.5rem 2rem 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .site-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--blue),
+          var(--orange),
+          var(--green),
+          var(--cyan),
+          transparent
+        );
+      }
+      .site-header::after {
+        content: "";
+        position: absolute;
+        bottom: -60px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 700px;
+        height: 120px;
+        background: radial-gradient(
+          ellipse,
+          rgba(79, 142, 247, 0.05) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .header-eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .header-eyebrow::before,
+      .header-eyebrow::after {
+        content: "";
+        flex: 1;
+        max-width: 40px;
+        height: 1px;
+        background: var(--border2);
+      }
+      .site-title {
+        font-size: clamp(28px, 5vw, 46px);
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        color: var(--text);
+        text-align: center;
+        line-height: 1.1;
+        margin-bottom: 0.6rem;
+      }
+      .site-title span {
+        background: linear-gradient(135deg, var(--blue2), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .site-sub {
+        font-size: 14px;
+        color: var(--text2);
+        text-align: center;
+        max-width: 580px;
+        line-height: 1.6;
+        margin-bottom: 1.8rem;
+      }
+      .header-tags {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+      .htag {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 20px;
+        border: 1px solid;
+        letter-spacing: 0.04em;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .htag-blue {
+        background: var(--blue-bg);
+        border-color: var(--blue-border);
+        color: var(--blue2);
+      }
+      .htag-orange {
+        background: var(--orange-bg);
+        border-color: var(--orange-border);
+        color: var(--orange);
+      }
+      .htag-green {
+        background: var(--green-bg);
+        border-color: var(--green-border);
+        color: var(--green);
+      }
+      .htag-cyan {
+        background: var(--cyan-bg);
+        border-color: var(--cyan-border);
+        color: var(--cyan);
+      }
+
+      /* ── CARDS ── */
+      .cards-section {
+        width: 100%;
+        max-width: 1020px;
+        padding: 2.5rem 1.5rem 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .cards-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+      }
+      .cards-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border2);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+        width: 100%;
+      }
+
+      .list-card {
+        background: var(--surface);
+        border: 1.5px solid var(--border2);
+        border-radius: var(--radius-lg);
+        padding: 1.25rem 1.25rem 1rem;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .list-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        opacity: 0;
+        transition: opacity 0.25s;
+      }
+      .list-card:hover {
+        transform: translateY(-3px);
+      }
+      .list-card.active {
+        transform: translateY(-2px);
+      }
+
+      .list-card[data-id="hashmap"] {
+        --c: var(--blue);
+        --c2: var(--blue2);
+        --cbg: var(--blue-bg);
+        --cborder: var(--blue-border);
+        --cglow: var(--blue-glow);
+      }
+      .list-card[data-id="linkedhashmap"] {
+        --c: var(--orange);
+        --c2: var(--orange);
+        --cbg: var(--orange-bg);
+        --cborder: var(--orange-border);
+        --cglow: var(--orange-glow);
+      }
+      .list-card[data-id="treemap"] {
+        --c: var(--green);
+        --c2: var(--green);
+        --cbg: var(--green-bg);
+        --cborder: var(--green-border);
+        --cglow: var(--green-glow);
+      }
+      .list-card[data-id="hashtable"] {
+        --c: var(--cyan);
+        --c2: var(--cyan);
+        --cbg: var(--cyan-bg);
+        --cborder: var(--cyan-border);
+        --cglow: var(--cyan-glow);
+      }
+
+      .list-card:hover,
+      .list-card.active {
+        border-color: var(--cborder);
+        box-shadow: 0 8px 28px var(--cglow);
+      }
+      .list-card:hover::before,
+      .list-card.active::before {
+        opacity: 1;
+        background: linear-gradient(90deg, transparent, var(--c), transparent);
+      }
+      .list-card.active {
+        background: var(--cbg);
+      }
+      .card-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--cbg);
+        border: 1px solid var(--cborder);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: var(--c2);
+      }
+      .card-name {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .card-tag {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 10px;
+        background: var(--cbg);
+        border: 1px solid var(--cborder);
+        color: var(--c2);
+        display: inline-block;
+        width: fit-content;
+      }
+      .card-desc {
+        font-size: 12px;
+        color: var(--text3);
+        line-height: 1.5;
+        margin-top: 2px;
+      }
+      .card-arrow {
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        font-size: 16px;
+        color: var(--border2);
+        transition:
+          color 0.2s,
+          transform 0.2s;
+      }
+      .list-card:hover .card-arrow,
+      .list-card.active .card-arrow {
+        color: var(--c2);
+        transform: translateX(3px);
+      }
+
+      /* ── DEMO PANELS ── */
+      .demo-outer {
+        width: 100%;
+        max-width: 1020px;
+        padding: 0 1.5rem 3rem;
+      }
+      .demo-panel {
+        display: none;
+        animation: fadeUp 0.32s ease;
+      }
+      .demo-panel.visible {
+        display: block;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .demo-wrap {
+        width: 100%;
+        background: var(--surface);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .demo-wrap::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+      }
+      .demo-wrap[data-theme="blue"]::before {
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(79, 142, 247, 0.35),
+          transparent
+        );
+      }
+      .demo-wrap[data-theme="orange"]::before {
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(240, 125, 62, 0.35),
+          transparent
+        );
+      }
+      .demo-wrap[data-theme="green"]::before {
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(46, 204, 122, 0.35),
+          transparent
+        );
+      }
+      .demo-wrap[data-theme="cyan"]::before {
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(34, 211, 238, 0.35),
+          transparent
+        );
+      }
+
+      .dw-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+      }
+      .dw-title-group h2 {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 0.2rem;
+      }
+      .dw-subtitle {
+        font-size: 12px;
+        color: var(--text2);
+      }
+      .btn-back {
+        background: var(--bg4);
+        color: var(--text2);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius);
+        padding: 8px 14px;
+        font-size: 12px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+        transition: all 0.2s;
+        font-family: "Inter", sans-serif;
+        white-space: nowrap;
+      }
+      .btn-back:hover {
+        border-color: var(--border3);
+        color: var(--text);
+      }
+
+      /* viz container */
+      .viz-container {
+        background: var(--surface);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        min-height: 200px;
+        margin-bottom: 1rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .viz-title {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .viz-empty {
+        color: var(--text3);
+        font-size: 13px;
+        padding: 24px 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* ── MAP VIZ (bucket style) ── */
+      .map-viz {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .map-bucket {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        background: var(--bg4);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 9px 14px;
+        min-height: 42px;
+        transition: background 0.3s;
+      }
+      .map-bucket.active-bucket {
+        background: #071a10;
+        border-color: var(--green-border);
+      }
+      .bucket-idx {
+        font-size: 10px;
+        font-family: "JetBrains Mono", monospace;
+        color: var(--text3);
+        min-width: 76px;
+        padding-top: 3px;
+        flex-shrink: 0;
+      }
+      .bucket-chain {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        flex: 1;
+      }
+      .bucket-entry {
+        border-radius: 7px;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        font-family: "JetBrains Mono", monospace;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      /* blue (HashMap / Hashtable) */
+      .be-blue {
+        background: var(--blue-bg);
+        border: 1px solid var(--blue-border);
+        color: var(--blue2);
+        box-shadow: 0 0 8px var(--blue-glow);
+      }
+      /* orange (LinkedHashMap) */
+      .be-orange {
+        background: var(--orange-bg);
+        border: 1px solid var(--orange-border);
+        color: var(--orange);
+        box-shadow: 0 0 8px var(--orange-glow);
+      }
+      /* cyan (Hashtable) */
+      .be-cyan {
+        background: var(--cyan-bg);
+        border: 1px solid var(--cyan-border);
+        color: var(--cyan);
+        box-shadow: 0 0 8px var(--cyan-glow);
+      }
+      .bucket-entry.highlight {
+        background: #042010 !important;
+        border-color: var(--green-border) !important;
+        color: var(--green) !important;
+        box-shadow: 0 0 12px var(--green-glow) !important;
+      }
+      .bucket-entry.removing {
+        background: var(--red-bg) !important;
+        border-color: var(--red-border) !important;
+        color: var(--red) !important;
+        opacity: 0.4;
+        transform: scale(0.86);
+      }
+      .bucket-arrow {
+        color: var(--border2);
+        font-size: 14px;
+      }
+      .map-legend {
+        font-size: 11px;
+        color: var(--text3);
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--bg4);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 6px 12px;
+      }
+
+      /* insertion-order strip (LinkedHashMap) */
+      .lhm-order-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: var(--orange-bg);
+        border: 1px solid var(--orange-border);
+        border-radius: 8px;
+      }
+      .lhm-order-label {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--orange);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-right: 4px;
+        flex-shrink: 0;
+      }
+      .lhm-pill {
+        background: #2a1000;
+        border: 1px solid var(--orange-border);
+        border-radius: 20px;
+        padding: 4px 12px;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--orange);
+        font-family: "JetBrains Mono", monospace;
+        transition: all 0.3s;
+      }
+      .lhm-pill.hl {
+        background: #041a10;
+        border-color: var(--green-border);
+        color: var(--green);
+        transform: scale(1.08);
+      }
+      .lhm-pill.rm {
+        background: var(--red-bg);
+        border-color: var(--red-border);
+        color: var(--red);
+        opacity: 0.4;
+        transform: scale(0.85);
+      }
+      .lhm-arrow {
+        color: var(--orange-border);
+        font-size: 12px;
+      }
+
+      /* sync badge */
+      .sync-badge-map {
+        font-size: 11px;
+        color: var(--cyan);
+        background: var(--cyan-bg);
+        border: 1px solid var(--cyan-border);
+        border-radius: 6px;
+        padding: 4px 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 10px;
+        box-shadow: 0 0 8px var(--cyan-glow);
+      }
+      .null-reject-notice {
+        font-size: 12px;
+        color: var(--red);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--red-bg);
+        border: 1px solid var(--red-border);
+        border-radius: 6px;
+        padding: 6px 12px;
+        margin-top: 8px;
+      }
+
+      /* ── TREE MAP VIZ ── */
+      .tree-viz {
+        overflow-x: auto;
+        overflow-y: visible;
+        padding: 8px 0;
+      }
+      .tree-svg {
+        display: block;
+      }
+
+      /* demo controls */
+      .demo-desc-bar {
+        background: var(--bg4);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius);
+        padding: 12px 16px;
+        font-size: 13px;
+        color: var(--text2);
+        font-family: "JetBrains Mono", monospace;
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-left: 3px solid;
+        margin-bottom: 1rem;
+      }
+      .demo-desc-bar[data-theme="blue"] {
+        border-left-color: var(--blue);
+      }
+      .demo-desc-bar[data-theme="orange"] {
+        border-left-color: var(--orange);
+      }
+      .demo-desc-bar[data-theme="green"] {
+        border-left-color: var(--green);
+      }
+      .demo-desc-bar[data-theme="cyan"] {
+        border-left-color: var(--cyan);
+      }
+      .demo-step-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        width: 26px;
+        height: 26px;
+        font-size: 11px;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+      .step-blue {
+        background: var(--blue-bg);
+        border: 1px solid var(--blue-border);
+        color: var(--blue2);
+      }
+      .step-orange {
+        background: var(--orange-bg);
+        border: 1px solid var(--orange-border);
+        color: var(--orange);
+      }
+      .step-green {
+        background: var(--green-bg);
+        border: 1px solid var(--green-border);
+        color: var(--green);
+      }
+      .step-cyan {
+        background: var(--cyan-bg);
+        border: 1px solid var(--cyan-border);
+        color: var(--cyan);
+      }
+      .demo-progress {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+      }
+      .demo-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--border2);
+        transition:
+          background 0.3s,
+          transform 0.3s;
+        flex-shrink: 0;
+      }
+      .demo-dot.done {
+        background: var(--green);
+      }
+      .demo-dot.active-blue {
+        background: var(--blue);
+        transform: scale(1.3);
+      }
+      .demo-dot.active-orange {
+        background: var(--orange);
+        transform: scale(1.3);
+      }
+      .demo-dot.active-green {
+        background: var(--green);
+        transform: scale(1.3);
+      }
+      .demo-dot.active-cyan {
+        background: var(--cyan);
+        transform: scale(1.3);
+      }
+      .demo-controls {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 1rem;
+      }
+      .btn-demo-play {
+        border-radius: var(--radius);
+        padding: 10px 22px;
+        font-size: 13px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        transition: all 0.3s;
+        font-family: "Inter", sans-serif;
+        border: 1px solid;
+      }
+      .btn-demo-play:hover {
+        filter: brightness(1.15);
+        transform: translateY(-2px);
+      }
+      .btn-demo-play:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .btn-play-blue {
+        background: linear-gradient(135deg, #071230, #1a3870, #071230);
+        color: var(--blue2);
+        border-color: var(--blue-border);
+        box-shadow: 0 4px 16px var(--blue-glow);
+      }
+      .btn-play-orange {
+        background: linear-gradient(135deg, #200d00, #6b3010, #200d00);
+        color: var(--orange);
+        border-color: var(--orange-border);
+        box-shadow: 0 4px 16px var(--orange-glow);
+      }
+      .btn-play-green {
+        background: linear-gradient(135deg, #0c3d1e, #1a7a3d, #0c3d1e);
+        color: var(--green);
+        border-color: var(--green-border);
+        box-shadow: 0 4px 16px var(--green-glow);
+      }
+      .btn-play-cyan {
+        background: linear-gradient(135deg, #031a20, #0d5568, #031a20);
+        color: var(--cyan);
+        border-color: var(--cyan-border);
+        box-shadow: 0 4px 16px var(--cyan-glow);
+      }
+      .btn-demo-reset {
+        background: var(--bg4);
+        color: var(--text2);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius);
+        padding: 10px 18px;
+        font-size: 13px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        transition: all 0.2s;
+        font-family: "Inter", sans-serif;
+      }
+      .btn-demo-reset:hover {
+        border-color: var(--border3);
+        color: var(--text);
+      }
+      .demo-speed-label {
+        font-size: 12px;
+        color: var(--text3);
+        margin-left: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .demo-speed-label select {
+        background: var(--bg4);
+        border: 1px solid var(--border2);
+        border-radius: 6px;
+        color: var(--text2);
+        font-size: 12px;
+        padding: 4px 8px;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+      }
+      .elem-badge {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        border-radius: 8px;
+        padding: 5px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        font-family: "JetBrains Mono", monospace;
+        animation: elemPop 0.3s ease;
+        margin-bottom: 0.5rem;
+        border: 1px solid;
+      }
+      .eb-blue {
+        background: var(--blue-bg);
+        border-color: var(--blue-border);
+        color: var(--blue2);
+        box-shadow: 0 0 14px var(--blue-glow);
+      }
+      .eb-orange {
+        background: var(--orange-bg);
+        border-color: var(--orange-border);
+        color: var(--orange);
+        box-shadow: 0 0 14px var(--orange-glow);
+      }
+      .eb-green {
+        background: var(--green-bg);
+        border-color: var(--green-border);
+        color: var(--green);
+        box-shadow: 0 0 14px var(--green-glow);
+      }
+      .eb-cyan {
+        background: var(--cyan-bg);
+        border-color: var(--cyan-border);
+        color: var(--cyan);
+        box-shadow: 0 0 14px var(--cyan-glow);
+      }
+      @keyframes elemPop {
+        0% {
+          transform: scale(0.7);
+          opacity: 0;
+        }
+        60% {
+          transform: scale(1.12);
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .section-divider {
+        width: 100%;
+        max-width: 1020px;
+        padding: 0 1.5rem;
+      }
+      .divider-line {
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--border2),
+          transparent
+        );
+        margin: 0.5rem 0 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── HEADER ── -->
+    <header class="site-header">
+      <div class="header-eyebrow">Java Collections Framework</div>
+      <h1 class="site-title">Map Types <span>Visualizer</span></h1>
+      <p class="site-sub">
+        Interactive step-by-step animations for 4 core Java Map implementations.
+        Explore key-value hashing, bucket chains, insertion-order linking,
+        sorted trees, and thread-safety.
+      </p>
+      <div class="header-tags">
+        <span class="htag htag-blue"
+          ><i class="ti ti-map" style="font-size: 11px"></i> HashMap</span
+        >
+        <span class="htag htag-orange"
+          ><i class="ti ti-link" style="font-size: 11px"></i>
+          LinkedHashMap</span
+        >
+        <span class="htag htag-green"
+          ><i class="ti ti-binary-tree" style="font-size: 11px"></i>
+          TreeMap</span
+        >
+        <span class="htag htag-cyan"
+          ><i class="ti ti-lock" style="font-size: 11px"></i> Hashtable</span
+        >
+      </div>
+    </header>
+
+    <!-- ── CARDS ── -->
+    <section class="cards-section">
+      <div class="cards-label">
+        <i class="ti ti-hand-click" style="font-size: 13px"></i> Select a map
+        type to explore
+      </div>
+      <div class="cards-grid">
+        <div
+          class="list-card"
+          data-id="hashmap"
+          onclick="openDemo('hashmap', this)"
+        >
+          <div class="card-icon"><i class="ti ti-map"></i></div>
+          <div>
+            <div class="card-name">HashMap</div>
+            <div class="card-tag">Hash Table</div>
+          </div>
+          <div class="card-desc">
+            O(1) avg put/get/remove — allows one null key — unordered — not
+            thread-safe
+          </div>
+          <i class="ti ti-arrow-right card-arrow"></i>
+        </div>
+
+        <div
+          class="list-card"
+          data-id="linkedhashmap"
+          onclick="openDemo('linkedhashmap', this)"
+        >
+          <div class="card-icon"><i class="ti ti-link"></i></div>
+          <div>
+            <div class="card-name">LinkedHashMap</div>
+            <div class="card-tag">Hash + Linked</div>
+          </div>
+          <div class="card-desc">
+            HashMap + doubly-linked list — insertion order preserved —
+            predictable iteration
+          </div>
+          <i class="ti ti-arrow-right card-arrow"></i>
+        </div>
+
+        <div
+          class="list-card"
+          data-id="treemap"
+          onclick="openDemo('treemap', this)"
+        >
+          <div class="card-icon"><i class="ti ti-binary-tree"></i></div>
+          <div>
+            <div class="card-name">TreeMap</div>
+            <div class="card-tag">Red-Black Tree</div>
+          </div>
+          <div class="card-desc">
+            Always sorted by key — O(log n) ops — implements NavigableMap — no
+            null keys
+          </div>
+          <i class="ti ti-arrow-right card-arrow"></i>
+        </div>
+
+        <div
+          class="list-card"
+          data-id="hashtable"
+          onclick="openDemo('hashtable', this)"
+        >
+          <div class="card-icon"><i class="ti ti-lock"></i></div>
+          <div>
+            <div class="card-name">Hashtable</div>
+            <div class="card-tag">Synchronized</div>
+          </div>
+          <div class="card-desc">
+            Thread-safe hash map — synchronized methods — no null keys/values —
+            legacy class
+          </div>
+          <i class="ti ti-arrow-right card-arrow"></i>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"><div class="divider-line"></div></div>
+
+    <!-- ── DEMO PANELS ── -->
+    <div class="demo-outer">
+      <!-- HASHMAP -->
+      <div class="demo-panel" id="demo-hashmap">
+        <div class="demo-wrap" data-theme="blue">
+          <div class="dw-header">
+            <div class="dw-title-group">
+              <h2>
+                <i class="ti ti-map" style="color: var(--blue)"></i>HashMap
+              </h2>
+              <div class="dw-subtitle">
+                O(1) avg put/get/remove — backed by array of buckets — not
+                thread-safe
+              </div>
+            </div>
+            <button class="btn-back" onclick="closeDemo()">
+              <i class="ti ti-arrow-left"></i>Back
+            </button>
+          </div>
+          <div class="demo-desc-bar" data-theme="blue" id="desc-hashmap">
+            <i class="ti ti-player-play" style="color: var(--blue2)"></i>Click ▶
+            Play Demo to watch step-by-step animation
+          </div>
+          <div class="elem-badge eb-blue" id="badge-hashmap">
+            <i class="ti ti-key" style="font-size: 13px"></i
+            ><span id="badgelabel-hashmap">—</span>
+          </div>
+          <div class="demo-progress" id="dots-hashmap"></div>
+          <div class="viz-container">
+            <div class="viz-title">
+              <i class="ti ti-map" style="color: var(--blue)"></i>HashMap — Live
+              Visualization
+            </div>
+            <div id="viz-hashmap"></div>
+          </div>
+          <div class="demo-controls">
+            <button
+              class="btn-demo-play btn-play-blue"
+              id="playbtn-hashmap"
+              onclick="startDemo('hashmap')"
+            >
+              <i class="ti ti-player-play"></i>Play Demo
+            </button>
+            <button class="btn-demo-reset" onclick="resetDemo('hashmap')">
+              <i class="ti ti-refresh"></i>Restart
+            </button>
+            <span class="demo-speed-label"
+              >Speed:
+              <select id="speed-hashmap">
+                <option value="600">Fast</option>
+                <option value="900" selected>Normal</option>
+                <option value="1500">Slow</option>
+                <option value="2200">Very Slow</option>
+              </select></span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- LINKEDHASHMAP -->
+      <div class="demo-panel" id="demo-linkedhashmap">
+        <div class="demo-wrap" data-theme="orange">
+          <div class="dw-header">
+            <div class="dw-title-group">
+              <h2>
+                <i class="ti ti-link" style="color: var(--orange)"></i
+                >LinkedHashMap
+              </h2>
+              <div class="dw-subtitle">
+                HashMap + insertion-order doubly-linked list — predictable
+                iteration
+              </div>
+            </div>
+            <button class="btn-back" onclick="closeDemo()">
+              <i class="ti ti-arrow-left"></i>Back
+            </button>
+          </div>
+          <div
+            class="demo-desc-bar"
+            data-theme="orange"
+            id="desc-linkedhashmap"
+          >
+            <i class="ti ti-player-play" style="color: var(--orange)"></i>Click
+            ▶ Play Demo to watch step-by-step animation
+          </div>
+          <div class="elem-badge eb-orange" id="badge-linkedhashmap">
+            <i class="ti ti-key" style="font-size: 13px"></i
+            ><span id="badgelabel-linkedhashmap">—</span>
+          </div>
+          <div class="demo-progress" id="dots-linkedhashmap"></div>
+          <div class="viz-container">
+            <div class="viz-title">
+              <i class="ti ti-link" style="color: var(--orange)"></i
+              >LinkedHashMap — Live Visualization
+            </div>
+            <div id="viz-linkedhashmap"></div>
+          </div>
+          <div class="demo-controls">
+            <button
+              class="btn-demo-play btn-play-orange"
+              id="playbtn-linkedhashmap"
+              onclick="startDemo('linkedhashmap')"
+            >
+              <i class="ti ti-player-play"></i>Play Demo
+            </button>
+            <button class="btn-demo-reset" onclick="resetDemo('linkedhashmap')">
+              <i class="ti ti-refresh"></i>Restart
+            </button>
+            <span class="demo-speed-label"
+              >Speed:
+              <select id="speed-linkedhashmap">
+                <option value="600">Fast</option>
+                <option value="900" selected>Normal</option>
+                <option value="1500">Slow</option>
+                <option value="2200">Very Slow</option>
+              </select></span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- TREEMAP -->
+      <div class="demo-panel" id="demo-treemap">
+        <div class="demo-wrap" data-theme="green">
+          <div class="dw-header">
+            <div class="dw-title-group">
+              <h2>
+                <i class="ti ti-binary-tree" style="color: var(--green)"></i
+                >TreeMap
+              </h2>
+              <div class="dw-subtitle">
+                Always sorted by key — O(log n) — Red-Black tree — implements
+                NavigableMap
+              </div>
+            </div>
+            <button class="btn-back" onclick="closeDemo()">
+              <i class="ti ti-arrow-left"></i>Back
+            </button>
+          </div>
+          <div class="demo-desc-bar" data-theme="green" id="desc-treemap">
+            <i class="ti ti-player-play" style="color: var(--green)"></i>Click ▶
+            Play Demo to watch step-by-step animation
+          </div>
+          <div class="elem-badge eb-green" id="badge-treemap">
+            <i class="ti ti-key" style="font-size: 13px"></i
+            ><span id="badgelabel-treemap">—</span>
+          </div>
+          <div class="demo-progress" id="dots-treemap"></div>
+          <div class="viz-container">
+            <div class="viz-title">
+              <i class="ti ti-binary-tree" style="color: var(--green)"></i
+              >TreeMap — Live Visualization
+            </div>
+            <div id="viz-treemap"></div>
+          </div>
+          <div class="demo-controls">
+            <button
+              class="btn-demo-play btn-play-green"
+              id="playbtn-treemap"
+              onclick="startDemo('treemap')"
+            >
+              <i class="ti ti-player-play"></i>Play Demo
+            </button>
+            <button class="btn-demo-reset" onclick="resetDemo('treemap')">
+              <i class="ti ti-refresh"></i>Restart
+            </button>
+            <span class="demo-speed-label"
+              >Speed:
+              <select id="speed-treemap">
+                <option value="600">Fast</option>
+                <option value="900" selected>Normal</option>
+                <option value="1500">Slow</option>
+                <option value="2200">Very Slow</option>
+              </select></span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- HASHTABLE -->
+      <div class="demo-panel" id="demo-hashtable">
+        <div class="demo-wrap" data-theme="cyan">
+          <div class="dw-header">
+            <div class="dw-title-group">
+              <h2>
+                <i class="ti ti-lock" style="color: var(--cyan)"></i>Hashtable
+              </h2>
+              <div class="dw-subtitle">
+                Thread-safe synchronized map — no null keys/values — legacy
+                (prefer ConcurrentHashMap)
+              </div>
+            </div>
+            <button class="btn-back" onclick="closeDemo()">
+              <i class="ti ti-arrow-left"></i>Back
+            </button>
+          </div>
+          <div class="demo-desc-bar" data-theme="cyan" id="desc-hashtable">
+            <i class="ti ti-player-play" style="color: var(--cyan)"></i>Click ▶
+            Play Demo to watch step-by-step animation
+          </div>
+          <div class="elem-badge eb-cyan" id="badge-hashtable">
+            <i class="ti ti-key" style="font-size: 13px"></i
+            ><span id="badgelabel-hashtable">—</span>
+          </div>
+          <div class="demo-progress" id="dots-hashtable"></div>
+          <div class="viz-container">
+            <div class="viz-title">
+              <i class="ti ti-lock" style="color: var(--cyan)"></i>Hashtable —
+              Live Visualization
+            </div>
+            <div id="viz-hashtable"></div>
+          </div>
+          <div class="demo-controls">
+            <button
+              class="btn-demo-play btn-play-cyan"
+              id="playbtn-hashtable"
+              onclick="startDemo('hashtable')"
+            >
+              <i class="ti ti-player-play"></i>Play Demo
+            </button>
+            <button class="btn-demo-reset" onclick="resetDemo('hashtable')">
+              <i class="ti ti-refresh"></i>Restart
+            </button>
+            <span class="demo-speed-label"
+              >Speed:
+              <select id="speed-hashtable">
+                <option value="600">Fast</option>
+                <option value="900" selected>Normal</option>
+                <option value="1500">Slow</option>
+                <option value="2200">Very Slow</option>
+              </select></span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /demo-outer -->
+
+    <script>
+      // ── HELPERS ──
+      function simpleHash(key, size) {
+        let h = 0;
+        for (const c of String(key)) h = (h * 31 + c.charCodeAt(0)) % size;
+        return Math.abs(h) % size;
+      }
+
+      // ── STATE ──
+      const STATE = {
+        hashmap: { vs: {}, step: 0, running: false, timer: null },
+        linkedhashmap: { vs: {}, step: 0, running: false, timer: null },
+        treemap: { vs: {}, step: 0, running: false, timer: null },
+        hashtable: { vs: {}, step: 0, running: false, timer: null },
+      };
+
+      function initVS(id) {
+        STATE[id].vs = {
+          buckets: Array.from({ length: 8 }, () => ({})),
+          highlightKey: null,
+          removeKey: null,
+          mapEntries: [],
+          synced: false,
+          nullReject: false,
+          lastOp: "",
+        };
+      }
+
+      // ── RENDERERS ──
+
+      // Generic bucket-based map renderer
+      function renderBucketMap(vs, entryClass, showSync, showOrder) {
+        const buckets = vs.buckets || Array.from({ length: 8 }, () => ({}));
+        let html = '<div class="map-viz">';
+        for (let i = 0; i < buckets.length; i++) {
+          const entries = Object.entries(buckets[i]);
+          const hasHL = entries.some(([k]) => vs.highlightKey === k);
+          html += `<div class="map-bucket${hasHL ? " active-bucket" : ""}">`;
+          html += `<div class="bucket-idx">bucket[${i}]</div>`;
+          html += `<div class="bucket-chain">`;
+          for (let j = 0; j < entries.length; j++) {
+            const [k, v] = entries[j];
+            const isHL = vs.highlightKey === k;
+            const isRM = vs.removeKey === k;
+            const stCls = isHL ? "highlight" : isRM ? "removing" : "";
+            if (j > 0) html += `<span class="bucket-arrow">→</span>`;
+            html += `<div class="bucket-entry ${entryClass} ${stCls}"><i class="ti ti-key" style="font-size:11px"></i>${k} → ${v}</div>`;
+          }
+          html += `</div></div>`;
+        }
+        html += `<div class="map-legend"><i class="ti ti-info-circle"></i>bucket = hash(key) % 8 &nbsp;|&nbsp; Collisions shown as chains</div>`;
+        html += `</div>`;
+        // insertion order strip for LinkedHashMap
+        if (showOrder && vs.mapEntries && vs.mapEntries.length) {
+          html += `<div class="lhm-order-strip"><span class="lhm-order-label"><i class="ti ti-link" style="font-size:10px"></i> Order:</span>`;
+          for (let i = 0; i < vs.mapEntries.length; i++) {
+            const e = vs.mapEntries[i];
+            const isHL = vs.highlightKey === e.k;
+            const isRM = vs.removeKey === e.k;
+            const cls = isHL ? "hl" : isRM ? "rm" : "";
+            if (i > 0) html += `<span class="lhm-arrow">→</span>`;
+            html += `<span class="lhm-pill ${cls}">${e.k}:${e.v}</span>`;
+          }
+          html += `</div>`;
+        }
+        if (showSync && vs.synced)
+          html += `<div class="sync-badge-map"><i class="ti ti-lock"></i>synchronized — thread-safe write/read</div>`;
+        if (vs.nullReject)
+          html += `<div class="null-reject-notice"><i class="ti ti-x"></i>NullPointerException! Hashtable does not allow null keys or values.</div>`;
+        return html;
+      }
+
+      // TreeMap renderer — key-value BST (alphabetic sort)
+      function renderTreeMap(vs) {
+        const pairs = vs.mapEntries || [];
+        if (!pairs.length)
+          return `<div class="viz-empty"><i class="ti ti-mood-empty"></i>Empty TreeMap — add key-value pairs</div>`;
+        let root = null;
+        function insert(node, e) {
+          if (!node) return { ...e, left: null, right: null };
+          if (String(e.k) < String(node.k)) node.left = insert(node.left, e);
+          else if (String(e.k) > String(node.k))
+            node.right = insert(node.right, e);
+          return node;
+        }
+        for (const e of pairs) root = insert(root, { k: e.k, v: e.v });
+        const nodeW = 72,
+          nodeH = 40,
+          hGap = 84,
+          vGap = 68;
+        const positions = {};
+        let counter = 0;
+        function layoutInorder(node, depth) {
+          if (!node) return;
+          layoutInorder(node.left, depth + 1);
+          positions[node.k] = {
+            x: counter * hGap,
+            y: depth * vGap,
+            k: node.k,
+            v: node.v,
+          };
+          counter++;
+          layoutInorder(node.right, depth + 1);
+        }
+        layoutInorder(root, 0);
+        const posArr = Object.values(positions);
+        const maxX = Math.max(...posArr.map((p) => p.x)) + nodeW + 10;
+        const maxY = Math.max(...posArr.map((p) => p.y)) + nodeH + 10;
+        const svgW = Math.max(maxX + 60, 420);
+        const svgH = maxY + 70;
+        const offX = 30 + nodeW / 2;
+        let edges = "",
+          nodes = "";
+        function drawEdges(node) {
+          if (!node) return;
+          const p = positions[node.k];
+          if (node.left) {
+            const c = positions[node.left.k];
+            edges += `<line x1="${offX + p.x}" y1="${20 + p.y + nodeH / 2}" x2="${offX + c.x}" y2="${20 + c.y}" stroke="#1a5c35" stroke-width="2"/>`;
+          }
+          if (node.right) {
+            const c = positions[node.right.k];
+            edges += `<line x1="${offX + p.x}" y1="${20 + p.y + nodeH / 2}" x2="${offX + c.x}" y2="${20 + c.y}" stroke="#1a5c35" stroke-width="2"/>`;
+          }
+          drawEdges(node.left);
+          drawEdges(node.right);
+        }
+        drawEdges(root);
+        for (const { k, v, x, y } of posArr) {
+          const isHL = String(vs.highlightKey) === String(k);
+          const isRM = String(vs.removeKey) === String(k);
+          const fill = isRM ? "#200a0c" : isHL ? "#041a10" : "#041a10";
+          const stroke = isRM ? "#e8414d" : isHL ? "#2ecc7a" : "#0e5530";
+          const tf = isRM ? "#e8414d" : isHL ? "#2ecc7a" : "#2ecc7a";
+          const vf = isRM ? "#e8414d88" : isHL ? "#2ecc7a88" : "#2ecc7a66";
+          nodes += `<rect x="${offX + x - nodeW / 2}" y="${20 + y}" width="${nodeW}" height="${nodeH}" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+          nodes += `<text x="${offX + x}" y="${20 + y + 15}" text-anchor="middle" font-size="11" font-weight="700" fill="${tf}" font-family="Inter,sans-serif">${k}</text>`;
+          nodes += `<text x="${offX + x}" y="${20 + y + 29}" text-anchor="middle" font-size="10" fill="${vf}" font-family="Inter,sans-serif">${v}</text>`;
+        }
+        const sorted = pairs.map((e) => e.k).sort();
+        const sortedLabel = `<div style="margin-top:14px;font-size:11px;color:var(--green);background:var(--green-bg);border:1px solid var(--green-border);border-radius:7px;padding:6px 14px;display:inline-flex;align-items:center;gap:8px"><i class="ti ti-sort-ascending" style="font-size:12px"></i>Key order (sorted): ${sorted.join(" → ")}</div>`;
+        return `<div class="tree-viz"><svg class="tree-svg" viewBox="0 0 ${svgW} ${svgH}" style="width:100%;max-width:${svgW}px;min-height:${svgH}px">${edges}${nodes}</svg></div>${sortedLabel}`;
+      }
+
+      function updateViz(id) {
+        const vs = STATE[id].vs;
+        let html = "";
+        if (id === "hashmap")
+          html = renderBucketMap(vs, "be-blue", false, false);
+        else if (id === "linkedhashmap")
+          html = renderBucketMap(vs, "be-orange", false, true);
+        else if (id === "treemap") html = renderTreeMap(vs);
+        else if (id === "hashtable")
+          html = renderBucketMap(vs, "be-cyan", true, false);
+        document.getElementById("viz-" + id).innerHTML = html;
+      }
+
+      // ── BUCKET HELPERS ──
+      function bucketPut(vs, k, v) {
+        const b = simpleHash(k, 8);
+        if (!vs.buckets[b]) vs.buckets[b] = {};
+        vs.buckets[b][k] = v;
+      }
+      function bucketRemove(vs, k) {
+        const b = simpleHash(k, 8);
+        delete vs.buckets[b][k];
+      }
+
+      // ── DEMO SCRIPTS ──
+      function getScript(id) {
+        if (id === "hashmap")
+          return [
+            {
+              elem: 'put("name","Alice")',
+              desc: 'put("name","Alice") — hash("name")%8=bucket, O(1) avg',
+              op: (s) => {
+                bucketPut(s, "name", "Alice");
+                s.highlightKey = "name";
+                s.nullReject = false;
+              },
+            },
+            {
+              elem: 'put("city","Delhi")',
+              desc: 'put("city","Delhi") — placed in its own bucket',
+              op: (s) => {
+                bucketPut(s, "city", "Delhi");
+                s.highlightKey = "city";
+              },
+            },
+            {
+              elem: 'put("age","28")',
+              desc: 'put("age","28") — different hash, different bucket',
+              op: (s) => {
+                bucketPut(s, "age", "28");
+                s.highlightKey = "age";
+              },
+            },
+            {
+              elem: 'put("lang","Java")',
+              desc: 'put("lang","Java") — collision possible if hash(lang)%8 matches another key',
+              op: (s) => {
+                bucketPut(s, "lang", "Java");
+                s.highlightKey = "lang";
+              },
+            },
+            {
+              elem: 'get("city") → "Delhi"',
+              desc: 'get("city") → "Delhi" — compute hash, find bucket, O(1)',
+              op: (s) => {
+                s.highlightKey = "city";
+              },
+            },
+            {
+              elem: 'put("name","Bob")',
+              desc: 'put("name","Bob") — key exists! value OVERWRITTEN, O(1)',
+              op: (s) => {
+                bucketPut(s, "name", "Bob");
+                s.highlightKey = "name";
+              },
+            },
+            {
+              elem: 'remove("age")',
+              desc: 'remove("age") — hash to bucket, delete entry, O(1)',
+              op: (s) => {
+                s.removeKey = "age";
+                s.highlightKey = null;
+              },
+              after: (s) => {
+                bucketRemove(s, "age");
+                s.removeKey = null;
+              },
+            },
+            {
+              elem: "Done ✓",
+              desc: "HashMap: unordered, O(1) avg, allows 1 null key, not thread-safe ✓",
+              op: (s) => {},
+            },
+          ];
+        if (id === "linkedhashmap")
+          return [
+            {
+              elem: 'put("one","1")',
+              desc: 'put("one","1") — added to bucket + appended to doubly-linked chain',
+              op: (s) => {
+                bucketPut(s, "one", "1");
+                s.mapEntries = [{ k: "one", v: "1" }];
+                s.highlightKey = "one";
+              },
+            },
+            {
+              elem: 'put("two","2")',
+              desc: 'put("two","2") — insertion order: one → two',
+              op: (s) => {
+                bucketPut(s, "two", "2");
+                s.mapEntries.push({ k: "two", v: "2" });
+                s.highlightKey = "two";
+              },
+            },
+            {
+              elem: 'put("three","3")',
+              desc: 'put("three","3") — insertion order: one → two → three',
+              op: (s) => {
+                bucketPut(s, "three", "3");
+                s.mapEntries.push({ k: "three", v: "3" });
+                s.highlightKey = "three";
+              },
+            },
+            {
+              elem: 'put("four","4")',
+              desc: 'put("four","4") — linked chain grows, O(1)',
+              op: (s) => {
+                bucketPut(s, "four", "4");
+                s.mapEntries.push({ k: "four", v: "4" });
+                s.highlightKey = "four";
+              },
+            },
+            {
+              elem: 'get("two") → "2"',
+              desc: 'get("two") → "2" — bucket hash lookup, O(1)',
+              op: (s) => {
+                s.highlightKey = "two";
+              },
+            },
+            {
+              elem: 'remove("two")',
+              desc: 'remove("two") — deleted from bucket AND unlinked from ordered chain',
+              op: (s) => {
+                s.removeKey = "two";
+                s.highlightKey = null;
+              },
+              after: (s) => {
+                bucketRemove(s, "two");
+                s.mapEntries = s.mapEntries.filter((e) => e.k !== "two");
+                s.removeKey = null;
+              },
+            },
+            {
+              elem: "Done ✓",
+              desc: "LinkedHashMap iteration order: one → three → four (insertion order preserved) ✓",
+              op: (s) => {},
+            },
+          ];
+        if (id === "treemap")
+          return [
+            {
+              elem: 'put("mango","M")',
+              desc: 'put("mango","M") — becomes root of Red-Black tree',
+              op: (s) => {
+                s.mapEntries = [{ k: "mango", v: "M" }];
+                s.highlightKey = "mango";
+              },
+            },
+            {
+              elem: 'put("apple","A")',
+              desc: 'put("apple","A") — apple < mango, goes LEFT subtree, O(log n)',
+              op: (s) => {
+                s.mapEntries.push({ k: "apple", v: "A" });
+                s.highlightKey = "apple";
+              },
+            },
+            {
+              elem: 'put("zebra","Z")',
+              desc: 'put("zebra","Z") — zebra > mango, goes RIGHT subtree, O(log n)',
+              op: (s) => {
+                s.mapEntries.push({ k: "zebra", v: "Z" });
+                s.highlightKey = "zebra";
+              },
+            },
+            {
+              elem: 'put("cherry","C")',
+              desc: 'put("cherry","C") — cherry > apple, cherry < mango, O(log n)',
+              op: (s) => {
+                s.mapEntries.push({ k: "cherry", v: "C" });
+                s.highlightKey = "cherry";
+              },
+            },
+            {
+              elem: 'put("banana","B")',
+              desc: 'put("banana","B") — banana > apple, banana < cherry, O(log n)',
+              op: (s) => {
+                s.mapEntries.push({ k: "banana", v: "B" });
+                s.highlightKey = "banana";
+              },
+            },
+            {
+              elem: 'get("cherry") → "C"',
+              desc: 'get("cherry") → path: mango→apple→cherry — found, O(log n)',
+              op: (s) => {
+                s.highlightKey = "cherry";
+              },
+            },
+            {
+              elem: 'remove("apple")',
+              desc: 'remove("apple") — BST delete, rebalance Red-Black tree, O(log n)',
+              op: (s) => {
+                s.removeKey = "apple";
+                s.highlightKey = null;
+              },
+              after: (s) => {
+                s.mapEntries = s.mapEntries.filter((e) => e.k !== "apple");
+                s.removeKey = null;
+              },
+            },
+            {
+              elem: "Done ✓",
+              desc: "TreeMap sorted order: banana → cherry → mango → zebra ✓",
+              op: (s) => {},
+            },
+          ];
+        if (id === "hashtable")
+          return [
+            {
+              elem: 'put("host","localhost")',
+              desc: 'put("host","localhost") — synchronized put(), O(1) avg',
+              op: (s) => {
+                bucketPut(s, "host", "localhost");
+                s.highlightKey = "host";
+                s.synced = true;
+                s.nullReject = false;
+              },
+            },
+            {
+              elem: 'put("port","8080")',
+              desc: 'put("port","8080") — Hashtable locks the entire object before writing',
+              op: (s) => {
+                bucketPut(s, "port", "8080");
+                s.highlightKey = "port";
+                s.synced = true;
+              },
+            },
+            {
+              elem: 'put("timeout","30")',
+              desc: 'put("timeout","30") — every operation acquires the intrinsic lock',
+              op: (s) => {
+                bucketPut(s, "timeout", "30");
+                s.highlightKey = "timeout";
+                s.synced = true;
+              },
+            },
+            {
+              elem: 'put(null,"x") → NPE!',
+              desc: 'put(null, "x") → NullPointerException! Hashtable forbids null keys',
+              op: (s) => {
+                s.nullReject = true;
+                s.synced = false;
+                s.highlightKey = null;
+              },
+            },
+            {
+              elem: 'get("port") → "8080"',
+              desc: 'get("port") → "8080" — synchronized read, O(1)',
+              op: (s) => {
+                s.nullReject = false;
+                s.highlightKey = "port";
+                s.synced = true;
+              },
+            },
+            {
+              elem: 'remove("timeout")',
+              desc: 'remove("timeout") — synchronized delete, O(1)',
+              op: (s) => {
+                s.removeKey = "timeout";
+                s.highlightKey = null;
+                s.synced = false;
+              },
+              after: (s) => {
+                bucketRemove(s, "timeout");
+                s.removeKey = null;
+              },
+            },
+            {
+              elem: "Done ✓",
+              desc: "Hashtable: synchronized, no nulls — legacy, prefer ConcurrentHashMap ✓",
+              op: (s) => {
+                s.synced = false;
+              },
+            },
+          ];
+        return [];
+      }
+
+      const THEMES = {
+        hashmap: "blue",
+        linkedhashmap: "orange",
+        treemap: "green",
+        hashtable: "cyan",
+      };
+
+      // ── DOTS ──
+      function updateDots(id) {
+        const th = THEMES[id],
+          sc = getScript(id),
+          st = STATE[id];
+        let h = "";
+        for (let i = 0; i < sc.length; i++) {
+          const cls =
+            i < st.step ? "done" : i === st.step - 1 ? "active-" + th : "";
+          h += `<div class="demo-dot ${cls}"></div>`;
+        }
+        document.getElementById("dots-" + id).innerHTML = h;
+      }
+      function setDesc(id, html) {
+        document.getElementById("desc-" + id).innerHTML = html;
+      }
+      function showBadge(id, text) {
+        const b = document.getElementById("badge-" + id);
+        document.getElementById("badgelabel-" + id).textContent = text;
+        b.style.display = "inline-flex";
+        b.style.animation = "none";
+        requestAnimationFrame(() => (b.style.animation = "elemPop .3s ease"));
+      }
+      function hideBadge(id) {
+        document.getElementById("badge-" + id).style.display = "none";
+      }
+
+      function stopDemo(id) {
+        const st = STATE[id];
+        if (st.timer) {
+          clearTimeout(st.timer);
+          st.timer = null;
+        }
+        st.running = false;
+        const pb = document.getElementById("playbtn-" + id);
+        pb.disabled = false;
+        pb.innerHTML = '<i class="ti ti-player-play"></i>Play Demo';
+      }
+
+      function runStep(id) {
+        const st = STATE[id],
+          sc = getScript(id),
+          th = THEMES[id];
+        if (!st.running) return;
+        if (st.step >= sc.length) {
+          stopDemo(id);
+          setDesc(
+            id,
+            '<i class="ti ti-check" style="color:var(--green)"></i><span style="color:var(--green)">Demo complete! ✓</span>',
+          );
+          hideBadge(id);
+          updateDots(id);
+          return;
+        }
+        const s = sc[st.step];
+        if (s.op) s.op(st.vs);
+        updateViz(id);
+        updateDots(id);
+        setDesc(
+          id,
+          `<span class="demo-step-badge step-${th}">${st.step + 1}</span>${s.desc}`,
+        );
+        if (s.elem) showBadge(id, s.elem);
+        else hideBadge(id);
+        st.step++;
+        const delay = parseInt(document.getElementById("speed-" + id).value);
+        if (s.after) {
+          st.timer = setTimeout(() => {
+            s.after(st.vs);
+            updateViz(id);
+            st.timer = setTimeout(() => runStep(id), delay * 0.4);
+          }, delay * 0.6);
+        } else {
+          st.timer = setTimeout(() => runStep(id), delay);
+        }
+      }
+
+      function startDemo(id) {
+        stopDemo(id);
+        initVS(id);
+        STATE[id].step = 0;
+        STATE[id].running = true;
+        const pb = document.getElementById("playbtn-" + id);
+        pb.disabled = true;
+        pb.innerHTML = '<i class="ti ti-player-pause"></i>Playing...';
+        setDesc(
+          id,
+          `<span class="demo-step-badge step-${THEMES[id]}">▶</span>Starting demo...`,
+        );
+        updateViz(id);
+        runStep(id);
+      }
+
+      function resetDemo(id) {
+        stopDemo(id);
+        initVS(id);
+        STATE[id].step = 0;
+        updateViz(id);
+        updateDots(id);
+        const colors = {
+          blue: "var(--blue2)",
+          orange: "var(--orange)",
+          green: "var(--green)",
+          cyan: "var(--cyan)",
+        };
+        setDesc(
+          id,
+          `<i class="ti ti-player-play" style="color:${colors[THEMES[id]]}"></i>Click ▶ Play Demo to watch step-by-step animation`,
+        );
+        hideBadge(id);
+      }
+
+      // ── NAVIGATION ──
+      let currentDemo = null;
+      function openDemo(id, card) {
+        if (currentDemo) {
+          document
+            .getElementById("demo-" + currentDemo)
+            .classList.remove("visible");
+          document
+            .querySelectorAll(".list-card")
+            .forEach((c) => c.classList.remove("active"));
+          stopDemo(currentDemo);
+        }
+        currentDemo = id;
+        card.classList.add("active");
+        const panel = document.getElementById("demo-" + id);
+        panel.classList.add("visible");
+        resetDemo(id);
+        setTimeout(
+          () => panel.scrollIntoView({ behavior: "smooth", block: "start" }),
+          50,
+        );
+      }
+      function closeDemo() {
+        if (currentDemo) {
+          stopDemo(currentDemo);
+          document
+            .getElementById("demo-" + currentDemo)
+            .classList.remove("visible");
+          document
+            .querySelectorAll(".list-card")
+            .forEach((c) => c.classList.remove("active"));
+          currentDemo = null;
+        }
+        document
+          .querySelector(".cards-section")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      // ── INIT ──
+      ["hashmap", "linkedhashmap", "treemap", "hashtable"].forEach((id) => {
+        initVS(id);
+        updateViz(id);
+      });
+    </script>
+  </body>
+</html>
